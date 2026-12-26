@@ -1,350 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MALSEOGRAPHY | Obsessed with the process. Destined for the progress.</title>
-
-    <!-- Meta Tags for SEO -->
-    <meta name="description"
-        content="MALSEOGRAPHY — Personal creative portfolio of Maleesha Rajasooriya. UI/UX design, graphic design, software engineering, cybersecurity, video editing, and photography. Creating digital experiences through design, motion, and visual storytelling, backed by secure and robust software architecture.">
-    <meta name="keywords"
-        content="Portfolio, UI/UX Design, Graphic Design, Software Engineering, Cybersecurity, Video Editing, Photography, Monochrome design, GSAP animations, Maleesha Rajasooriya">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Maleesha Rajasooriya | DevOps, software engineering and cyber security</title>
+    <meta name="description" content="Maleesha Rajasooriya is an IT undergraduate at the University of Kelaniya, Sri Lanka, working across DevOps, software engineering and cyber security.">
     <meta name="author" content="Maleesha Rajasooriya">
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Syne:wght@500;700;800&display=swap"
-        rel="stylesheet">
-
-    <!-- Custom Style Sheet -->
+    <meta name="theme-color" content="#000000">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Maleesha Rajasooriya">
+    <meta property="og:description" content="DevOps, software engineering and cyber security.">
+    <link rel="icon" href="assets/images/logo-192.png">
+    <link rel="preload" href="assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
-
-    <!-- CDNs: GSAP, ScrollTrigger, Lenis (Smooth Scroll), Lucide Icons -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
-    <script src="https://unpkg.com/lucide@latest"></script>
 </head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
 
-<body class="loading">
-
-    <!-- Preloader (shows logo in a circular container) -->
-    <div id="preloader" class="preloader">
-        <div class="preloader-inner">
-            <div class="preloader-circle">
-                <img src="assets/images/logo.png" alt="Logo" class="preloader-logo">
-            </div>
-            <div class="preloader-bar" aria-hidden="true">
-                <span class="preloader-bar-fill"></span>
-            </div>
-        </div>
-    </div>
-
-    <!-- Interactive Canvas for Silver & White Brush Strokes -->
-    <canvas id="canvas-bg"></canvas>
-
-    <!-- Restrained ambient corner accent -->
-    <div class="lotus-background" id="lotus-background" aria-hidden="true">
-        <div class="interactive-stars" id="interactive-stars"></div>
-        <div class="ambient-mark lotus-copy lotus-copy-one lotus-small">
-            <img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt="">
-        </div>
-        <div class="ambient-mark lotus-copy lotus-copy-two lotus-medium">
-            <img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt="">
-        </div>
-        <div class="ambient-mark lotus-copy lotus-copy-three lotus-small">
-            <img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt="">
-        </div>
-        <div class="ambient-mark lotus-copy lotus-copy-four lotus-large">
-            <img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt="">
-        </div>
-        <div class="ambient-mark lotus-copy lotus-copy-five lotus-large">
-            <img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt="">
-        </div>
-        <div class="ambient-mark lotus-copy lotus-copy-six lotus-small">
-            <img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt="">
-        </div>
-        <div class="ambient-mark lotus-copy lotus-copy-seven lotus-medium"><img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt=""></div>
-        <div class="ambient-mark lotus-copy lotus-copy-eight lotus-small"><img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt=""></div>
-        <div class="ambient-mark lotus-copy lotus-copy-nine lotus-medium"><img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt=""></div>
-        <div class="ambient-mark lotus-copy lotus-copy-ten lotus-large"><img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt=""></div>
-        <div class="ambient-mark lotus-copy lotus-copy-eleven lotus-small"><img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt=""></div>
-        <div class="ambient-mark lotus-copy lotus-copy-twelve lotus-medium"><img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt=""></div>
-        <div class="ambient-mark lotus-copy lotus-copy-thirteen lotus-medium"><img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt=""></div>
-        <div class="ambient-mark lotus-copy lotus-copy-fourteen lotus-small"><img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt=""></div>
-        <div class="ambient-mark lotus-copy lotus-copy-fifteen lotus-large"><img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt=""></div>
-        <div class="ambient-mark lotus-copy lotus-copy-sixteen lotus-large"><img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt=""></div>
-        <div class="ambient-mark lotus-copy lotus-copy-seventeen lotus-small"><img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt=""></div>
-        <div class="ambient-mark lotus-copy lotus-copy-eighteen lotus-medium"><img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt=""></div>
-        <div class="ambient-mark lotus-copy lotus-copy-nineteen lotus-large"><img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt=""></div>
-        <div class="ambient-mark lotus-copy lotus-copy-twenty lotus-medium"><img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt=""></div>
-        <div class="ambient-mark lotus-copy lotus-copy-twenty-one lotus-medium"><img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt=""></div>
-        <div class="ambient-mark lotus-copy lotus-copy-twenty-two lotus-large"><img class="brand-lotus-image" src="assets/images/circular-lotus-design.png" alt=""></div>
-    </div>
-
-    <!-- Custom Premium Custom Scrollbar Background Motif (Subtle overlay) -->
-    <div class="motif-overlay" id="global-motif"></div>
-
-    <!-- Navigation Header -->
-    <header class="main-header">
-        <div class="header-container">
-            <a href="#" class="logo" id="logo-link">
-                <span class="logo-img-wrap"><img src="assets/images/logo.png" alt="MALSEOGRAPHY" class="site-logo"></span>
-                <span class="logo-text">MALSEOGRAPHY</span>
-            </a>
-            <nav class="nav-links">
-                <a href="#about" class="nav-link">About</a>
-                <a href="#skills" class="nav-link">Expertise</a>
-                <a href="#timeline" class="nav-link">Experience</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                    <a href="#repos" class="nav-link">Recent</a>
-                <a href="#contact" class="nav-link nav-btn">Let's Connect</a>
-            </nav>
-            <button class="mobile-nav-toggle" aria-label="Toggle Navigation">
-                <span class="line"></span>
-                <span class="line"></span>
-            </button>
-        </div>
+    <header class="site-header">
+        <a class="brand" href="#top">
+            <img src="assets/images/logo-192.png" alt="" width="40" height="40" data-logo>
+            <span data-brand>Maleesha Rajasooriya</span>
+        </a>
+        <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+        <nav id="site-nav" aria-label="Main">
+            <a href="#focus">Focus</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+        </nav>
     </header>
 
-    <!-- Mobile Navigation Overlay -->
-    <div class="mobile-nav-overlay">
-        <nav class="mobile-nav-links">
-            <a href="#about" class="mobile-link">About</a>
-            <a href="#skills" class="mobile-link">Expertise</a>
-            <a href="#timeline" class="mobile-link">Experience</a>
-            <a href="#projects" class="mobile-link">Projects</a>
-            <a href="#repos" class="mobile-link">Recent</a>
-            <a href="#contact" class="mobile-link">Contact</a>
-        </nav>
-    </div>
-
-    <!-- MAIN CONTENT WRAPPER FOR LENIS -->
-    <main class="smooth-scroll-wrapper">
-
-        <!-- 1. HERO SECTION -->
-        <section class="hero-section" id="hero">
-            <div class="container hero-container">
-                <div class="hero-content">
-                    <div class="hero-eyebrow font-syne scroll-reveal">STEP INTO MALEESHA'S UNIVERSE</div>
-                    <h1 class="hero-title font-syne scroll-reveal">
-                        <span class="brand-name">MALSEOGRAPHY</span>
-                        <span class="personal-name text-glow">MALEESHA RAJASOORIYA</span>
-                    </h1>
-                    <p class="hero-subtitle scroll-reveal">
-                        Creating digital experiences through design, motion, and visual storytelling, backed by secure
-                        and robust software architecture.
-                    </p>
-                    <div class="hero-actions scroll-reveal">
-                        <a href="#projects" class="btn btn-primary">
-                            <span>Explore Work</span>
-                            <i data-lucide="arrow-down-right"></i>
-                        </a>
-                        <a href="#about" class="btn btn-secondary">Read Story</a>
-                    </div>
-                </div>
-            </div>
-
-            <figure class="hero-portrait" aria-hidden="true">
-                <img src="assets/images/hero-portrait.jpg" alt="" loading="eager" fetchpriority="high">
-            </figure>
-
-            <div class="hero-scroll-indicator">
-                <span class="indicator-mouse">
-                    <span class="indicator-wheel"></span>
-                </span>
-                <span class="indicator-text font-syne">SCROLL DOWN</span>
-            </div>
-        </section>
-
-        <!-- 2. PERSONAL INTRODUCTION SECTION -->
-        <section class="about-section" id="about">
-            <div class="container">
-                <div class="section-grid">
-                    <div class="section-header">
-                        <h2 class="section-title font-syne">THE STORY</h2>
-                        <span class="section-subtitle font-syne">Obsessed with the process. Destined for the
-                            progress.</span>
-                    </div>
-                    <div class="about-content">
-                        <h3 class="about-lead font-syne">
-                            Bridging modern digital design aesthetics with dynamic cinematic motion and secure system
-                            architecture.
-                        </h3>
-                        <p class="about-body">
-                            I am a multidisciplinary professional currently studying in the Department of Industrial
-                            Management at the University of Kelaniya. My philosophy is rooted in precision, analytical
-                            problem-solving, and clean digital execution. I navigate the digital space through three
-                            distinct lenses:
-                        </p>
-
-                        <!-- Three Lenses Sub-sections (Populated by app.js) -->
-                        <div class="about-lenses" id="about-lenses-container"></div>
-                    </div>
+    <main id="main">
+        <section class="hero" id="top">
+            <img class="hero-photo" src="assets/images/hero-portrait.webp" alt="Maleesha working on a laptop" width="1500" height="2247" fetchpriority="high">
+            <div class="hero-copy">
+                <h1 data-text="name">Maleesha Rajasooriya</h1>
+                <p class="hero-headline" data-text="headline">DevOps, software engineering and cyber security.</p>
+                <p class="hero-intro" data-text="intro">I build web and mobile systems, automate how they ship, and test who can get into them. IT undergraduate at the University of Kelaniya, Sri Lanka.</p>
+                <div class="actions">
+                    <a class="button solid" href="#projects">See projects</a>
+                    <a class="button" href="https://github.com/malasaathere">GitHub</a>
+                    <a class="button" href="https://www.linkedin.com/in/maleesha-rajasooriya">LinkedIn</a>
                 </div>
             </div>
         </section>
 
-        <!-- 3. SKILLS & EXPERTISE SECTION -->
-        <section class="skills-section" id="skills">
-            <div class="container">
-                <div class="section-header-center">
-                    <h2 class="section-title font-syne text-center">EXPERTISE</h2>
-                    <p class="section-desc text-center">Where creative instinct meets technical precision.</p>
-                </div>
+        <section class="focus light" id="focus" aria-label="Areas of focus">
+            <div class="wrap" id="disciplines"></div>
+        </section>
 
-                <!-- Dynamic Skills Grid (Populated by app.js) -->
-                <div class="skills-grid" id="skills-container"></div>
-
-                <!-- Tools and Technologies Section -->
-                <div class="tools-wrapper">
-                    <h3 class="tools-title font-syne text-center">THE CREATIVE TOOLKIT</h3>
-                    <!-- Dynamic Tools Grid (Populated by app.js) -->
-                    <div class="tools-grid" id="tools-container"></div>
-                </div>
+        <section class="wrap projects" id="projects">
+            <h2>Projects</h2>
+            <div id="project-list"></div>
+            <div class="more">
+                <h3>Android apps</h3>
+                <ul id="more-projects"></ul>
             </div>
         </section>
 
-        <!-- 4. TECHNICAL INTERESTS -->
-        <section class="interests-section" id="interests">
-            <div class="container">
-                <div class="section-header-center">
-                    <h2 class="section-title font-syne text-center">INTERESTS</h2>
-                    <p class="section-desc text-center">Ideas and technologies I continue to explore.</p>
-                </div>
-                <div class="interests-grid" id="interests-container"></div>
+        <section class="experience" id="experience">
+            <div class="wrap">
+                <h2>Experience and education</h2>
+                <ol id="timeline"></ol>
             </div>
         </section>
 
-        <!-- 5. EDUCATIONAL BACKGROUND TIMELINE -->
-        <section class="timeline-section" id="timeline">
-            <div class="container">
-                <div class="section-header-center">
-                    <h2 class="section-title font-syne text-center">EXPERIENCE & EDUCATION</h2>
-                    <p class="section-desc text-center">Academic achievements and professional milestones that shaped my
-                        creative journey.</p>
-                </div>
+        <section class="wrap creative" id="creative"></section>
 
-                <!-- Vertical Timeline Container (Populated by app.js) -->
-                <div class="timeline-container">
-                    <div class="timeline-line">
-                        <div class="timeline-line-fill"></div>
-                    </div>
-                    <div id="timeline-events"></div>
+        <section class="contact light" id="contact">
+            <div class="wrap">
+                <h2>Let's work together</h2>
+                <p data-text="contactNote"></p>
+                <a class="email" id="email" href="mailto:smrajasooriya@gmail.com">smrajasooriya@gmail.com</a>
+                <div class="actions">
+                    <button class="button solid" id="copy-email" type="button">Copy email</button>
+                    <span class="actions" id="socials"></span>
                 </div>
+                <p class="copy-status" id="copy-status" role="status"></p>
             </div>
         </section>
-
-        <!-- 5. PROJECT SHOWCASE SECTION (ALL WORKS / CASE STUDIES) -->
-        <section class="projects-section" id="projects">
-            <div class="container">
-                <div class="section-header-center">
-                    <h2 class="section-title font-syne text-center">SELECTED WORK</h2>
-                    <p class="section-desc text-center">Explore my work through four creative disciplines.</p>
-                </div>
-
-                <!-- Category-based portfolio links (Populated by app.js) -->
-                <div class="projects-grid" id="projects-container"></div>
-            </div>
-        </section>
-
-        <!-- 6. CODE & REPOSITORIES SECTION -->
-        <section class="repos-section" id="repos">
-            <div class="container">
-                <div class="section-header-center">
-                    <h2 class="section-title font-syne text-center">RECENT PROJECTS &amp; REPOSITORIES</h2>
-                    <p class="section-desc text-center">Recent development work, practical systems, and deployment experience.</p>
-                </div>
-
-                <!-- Dynamic Repos List (Populated by app.js) -->
-                <div class="repos-grid" id="repos-container"></div>
-
-                <div class="repos-cta">
-                    <a href="https://github.com/malasaathere" target="_blank" rel="noopener noreferrer"
-                        class="btn btn-secondary repos-explore-btn font-syne" id="explore-repos-btn">
-                        <i data-lucide="github" style="width:20px;height:20px;"></i>
-                        <span>Explore All GitHub Repositories</span>
-                        <i data-lucide="arrow-up-right" style="width:16px;height:16px;"></i>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. CONTACT & SOCIAL MEDIA SECTION -->
-        <section class="contact-section" id="contact">
-            <div class="container">
-                <div class="contact-content-wrapper">
-                    <div class="contact-header">
-                        <h2 class="contact-title font-syne">LET'S SHAPE<br>SOMETHING NEW.</h2>
-                        <p class="contact-subtitle">
-                            Available for select freelance engagements, creative collaborations, and technical
-                            development opportunities.
-                        </p>
-                    </div>
-
-                    <!-- Copy Email Block -->
-                    <div class="email-banner" id="email-click-box">
-                        <div class="email-details">
-                            <span class="email-label">DIRECT EMAILS</span>
-                            <div class="email-row" role="button" tabindex="0" data-email-copy="email-addr" aria-label="Copy personal email address">
-                                <span class="email-kind">Personal</span>
-                                <span class="email-address" id="email-addr">smrajasooriya@gmail.com</span>
-                            </div>
-                            <div class="email-row" role="button" tabindex="0" data-email-copy="email-addr-secondary" aria-label="Copy creative email address">
-                                <span class="email-kind">Creative</span>
-                                <span class="email-address email-address-secondary" id="email-addr-secondary">malseographydigitalspace@gmail.com</span>
-                            </div>
-                        </div>
-                        <div class="email-action">
-                            <span class="copy-text" id="copy-status">SELECT AN EMAIL</span>
-                            <i data-lucide="copy" class="copy-icon"></i>
-                        </div>
-                    </div>
-
-                    <!-- Social Links -->
-                    <div class="social-links-container">
-                        <span class="social-title font-syne">FIND ME ON:</span>
-                        <div class="social-grid" id="social-links-grid">
-                            <!-- Dynamic Social Links (Populated by app.js) -->
-                        </div>
-                    </div>
-
-                    <figure class="contact-mobile-portrait">
-                        <img src="assets/images/hero-portrait.jpg" alt="Maleesha Rajasooryia working on a laptop" loading="lazy">
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer Footer -->
-        <footer class="main-footer">
-            <div class="container footer-container">
-                <p class="copyright">&copy; 2026 MALSEOGRAPHY. All rights reserved.</p>
-                <p class="credits font-syne">Obsessed with the process &times; Destined for the progress</p>
-            </div>
-        </footer>
-
     </main>
 
-    <!-- PROJECT DETAILS MODAL OVERLAY -->
-    <div class="modal-overlay" id="project-modal" aria-hidden="true" role="dialog">
-        <div class="modal-container">
-            <button class="modal-close" aria-label="Close modal">
-                <i data-lucide="x"></i>
-            </button>
-            <div class="modal-content" id="modal-content-body">
-                <!-- Dynamically loaded by app.js -->
-            </div>
-        </div>
-    </div>
+    <footer class="wrap site-footer">
+        <p>&copy; 2026 Maleesha Rajasooriya</p>
+        <a href="#top">Back to top</a>
+    </footer>
 
-    <!-- JS Files -->
     <script src="data.js"></script>
     <script src="app.js"></script>
 </body>
-
 </html>

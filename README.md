@@ -2,11 +2,16 @@
 
 This project stores editable site data in a single source-of-truth: `data.js`.
 
-Quick edits you can make:
+What to edit in `data.js`:
 
-- Change the site logo path: edit `PORTFOLIO_DATA.assets.logo` in `data.js`.
-- Change the site brand text and page title: edit `PORTFOLIO_DATA.site.brand` and `PORTFOLIO_DATA.site.title` in `data.js`.
-- Update the site owner details (name, email, socials, projects, skills): edit the `PORTFOLIO_DATA.personal`, `skills`, `projects`, `timeline`, and `tools` arrays in `data.js`.
+- `personal`: name, headline, introduction, email and profile links.
+- `disciplines`: the DevOps, software engineering and cyber security columns.
+- `projects`: project summaries, your role, the stack and the steps in each flow diagram. `moreProjects` holds the smaller apps.
+- `timeline`: experience and education.
+- `creative` and `portfolioCategories`: the design, video and photography links. `projects-editor.html` edits `portfolioCategories` in the browser.
+- `site` and `assets.logo`: page title, brand text and logo.
+
+The hero text is also written in `index.html`, so search engines and link previews can read it. Change it in both places.
 
 When you change these values, they are applied automatically on page load by `app.js`.
 

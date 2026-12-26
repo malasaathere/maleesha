@@ -264,6 +264,11 @@ const PORTFOLIO_DATA = {
             "url": "https://github.com/malasaathere/Campus-Home-Zone-Checker"
         }
     ],
+    "statement": {
+        "claim": "It works on my laptop.",
+        "question": "Does it survive production?",
+        "note": "I work on what comes between those two lines: pipelines, access control and tests."
+    },
     "timeline": [
         {
             "year": "2025 – Present",

@@ -13,6 +13,8 @@
     document.querySelector('[data-logo]').src = data.assets.logo;
     document.querySelectorAll('[data-text]').forEach(el => { el.textContent = data.personal[el.dataset.text]; });
 
+    document.querySelectorAll('[data-statement]').forEach(el => { el.textContent = data.statement[el.dataset.statement]; });
+
     const email = byId('email');
     email.textContent = data.personal.email;
     email.href = `mailto:${data.personal.email}`;
@@ -142,5 +144,5 @@
         entry.target.classList.add('drawn');
         observer.unobserve(entry.target);
     }), { threshold: 0.3 });
-    document.querySelectorAll('.discipline, .flow, .email-ring').forEach(el => observer.observe(el));
+    document.querySelectorAll('.discipline, .flow, .statement, .email-ring').forEach(el => observer.observe(el));
 }());

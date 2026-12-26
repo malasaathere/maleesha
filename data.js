@@ -31,6 +31,7 @@ const PORTFOLIO_DATA = {
     "disciplines": [
         {
             "title": "DevOps",
+            "drawing": "loop",
             "description": "I take applications from a laptop to a running cloud service: containers, automated builds, deployments and the fixes that keep them starting cleanly.",
             "tools": [
                 "Docker",
@@ -45,6 +46,7 @@ const PORTFOLIO_DATA = {
         },
         {
             "title": "Software engineering",
+            "drawing": "code",
             "description": "I design databases, write the APIs on top of them and connect the interfaces people use, across web, mobile and desktop.",
             "tools": [
                 "TypeScript",
@@ -63,6 +65,7 @@ const PORTFOLIO_DATA = {
         },
         {
             "title": "Cyber security",
+            "drawing": "lock",
             "description": "I build access control into the system and then write tests that try to break it. I'm also studying networks, vulnerability analysis and secure coding.",
             "tools": [
                 "Role-based access",

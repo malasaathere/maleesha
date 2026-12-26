@@ -17,36 +17,65 @@
     email.textContent = data.personal.email;
     email.href = `mailto:${data.personal.email}`;
     byId('socials').innerHTML = data.personal.socials.map(s =>
-        `<a class="button" href="${esc(s.url)}">${esc(s.name)}</a>`).join('');
+        `<a href="${esc(s.url)}">${esc(s.name)}</a>`).join('');
+
+    // --- Pen drawings ---
+    const pen = (className, viewBox, paths, stretch) =>
+        `<svg class="pen ${className}" viewBox="${viewBox}" ${stretch ? 'preserveAspectRatio="none"' : ''} aria-hidden="true">${paths.map(d => `<path d="${d}"/>`).join('')}</svg>`;
+
+    const drawings = {
+        // Build and release loop
+        loop: ['M150 78C118 26 26 12 16 74c-8 58 88 66 132 6 40-56 128-74 138-12 9 62-86 76-134 14', 'M62 14 88 26 70 48', 'M246 136 218 124 234 102'],
+        // Angle brackets
+        code: ['M92 22C64 42 38 60 14 78c26 18 52 34 80 54', 'M178 10c-16 42-36 86-52 132', 'M210 24c26 16 52 34 78 54-26 20-50 36-76 56'],
+        // Padlock
+        lock: ['M84 70c44-5 92-5 136-1 2 24 2 48-1 72-44 5-90 4-134 1-3-24-3-48 0-76', 'M108 68c-4-30 8-58 42-59 36 0 46 26 43 58', 'M152 92c-13 0-15 17-4 20l-3 16h15l-4-17c10-4 7-19-6-19']
+    };
+
+    // Four slightly different boxes, so a row of them looks drawn rather than stamped
+    const boxes = [
+        'M4 7C60 3 140 5 197 4c-1 28 1 60-1 91C140 98 60 95 3 97 5 66 2 34 5 2',
+        'M2 4c62 3 130-1 195 2 2 30-2 58 1 89-66 3-132 0-194 2C1 66 6 36 3 6l14-1',
+        'M6 3c58 2 128 0 190 3-3 28 2 58 0 88C134 98 66 94 4 96 2 64 5 34 4 0',
+        'M3 6C66 2 134 6 198 3c-2 32 1 62-2 93-62-2-130 3-192-1C6 64 1 36 5 4l10 1'
+    ];
+    const arrow = 'M2 22C24 15 48 16 74 20M60 7c6 5 10 9 15 13-7 4-12 8-17 14';
 
     // --- Focus areas ---
-    byId('disciplines').innerHTML = data.disciplines.map(d => `
+    byId('focus').innerHTML = data.disciplines.map(d => `
         <article class="discipline">
             <h2>${esc(d.title)}</h2>
-            <p>${esc(d.description)}</p>
-            ${list(d.tools, 'tools')}
-            <a href="#${esc(d.proofId)}">See it in ${esc(d.proof)}</a>
+            ${pen('drawing', '0 0 300 152', drawings[d.drawing] || [])}
+            <div>
+                <p>${esc(d.description)}</p>
+                <p class="tools">${d.tools.map(esc).join(', ')}</p>
+                <a href="#${esc(d.proofId)}">See it in ${esc(d.proof)}</a>
+            </div>
         </article>`).join('');
 
-    // --- Projects ---
-    byId('project-list').innerHTML = data.projects.map(p => `
-        <article class="project" id="${esc(p.id)}">
-            <div class="project-intro">
-                <h3>${esc(p.title)}</h3>
-                <p class="areas">${p.areas.map(esc).join(' and ')}</p>
-                <p class="summary">${esc(p.summary)}</p>
+    // --- Projects (every second one is on black) ---
+    byId('project-list').innerHTML = data.projects.map((p, index) => `
+        <article class="band project ${index % 2 ? 'dark' : ''}" id="${esc(p.id)}">
+            <h2>${esc(p.title)}</h2>
+            <div class="summary">
+                <p>${esc(p.summary)}</p>
                 ${p.link ? `<a href="${esc(p.link)}">${esc(p.linkLabel)}</a>` : ''}
             </div>
-            <div class="project-work">
-                <h4>${esc(p.role)}</h4>
+            <div class="details">
+                <h3>${esc(p.role)}</h3>
                 ${list(p.work, 'work')}
                 <p class="stack">${p.stack.map(esc).join(', ')}</p>
             </div>
+            ${p.image ? `<img class="screenshot" src="${esc(p.image)}" alt="${esc(p.imageAlt)}" loading="lazy" width="1600" height="947">` : ''}
             <figure class="flow">
                 <figcaption>${esc(p.flowTitle)}</figcaption>
-                <ol>${p.flow.map(step => `<li><strong>${esc(step.name)}</strong><span>${esc(step.note)}</span></li>`).join('')}</ol>
+                <ol>${p.flow.map((step, i) => `
+                    <li>
+                        <div class="step">${pen('box', '0 0 200 100', [boxes[(i + index) % boxes.length]], true)}<strong>${esc(step.name)}</strong><span>${esc(step.note)}</span></div>
+                        ${i < p.flow.length - 1 ? pen('arrow', '0 0 78 40', [arrow]) : ''}
+                    </li>`).join('')}
+                </ol>
             </figure>
-            ${p.image ? `<img class="screenshot" src="${esc(p.image)}" alt="${esc(p.imageAlt)}" loading="lazy" width="1600" height="947">` : ''}
         </article>`).join('');
 
     byId('more-projects').innerHTML = data.moreProjects.map(p => `
@@ -107,10 +136,11 @@
         }
     });
 
-    // --- Run each flow diagram once it is on screen ---
-    if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(entries => entries.forEach(entry =>
-            entry.target.classList.toggle('running', entry.isIntersecting)), { threshold: 0.4 });
-        document.querySelectorAll('.flow').forEach(flow => observer.observe(flow));
-    }
+    // --- Draw the pen lines the first time they come on screen ---
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('drawn');
+        observer.unobserve(entry.target);
+    }), { threshold: 0.3 });
+    document.querySelectorAll('.discipline, .flow, .email-ring').forEach(el => observer.observe(el));
 }());

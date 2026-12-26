@@ -6,12 +6,12 @@
     <title>Maleesha Rajasooriya | DevOps, software engineering and cyber security</title>
     <meta name="description" content="Maleesha Rajasooriya is an IT undergraduate at the University of Kelaniya, Sri Lanka, working across DevOps, software engineering and cyber security.">
     <meta name="author" content="Maleesha Rajasooriya">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#d9d6cf">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Maleesha Rajasooriya">
     <meta property="og:description" content="DevOps, software engineering and cyber security.">
     <link rel="icon" href="assets/images/logo-192.png">
-    <link rel="preload" href="assets/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -19,7 +19,7 @@
 
     <header class="site-header">
         <a class="brand" href="#top">
-            <img src="assets/images/logo-192.png" alt="" width="40" height="40" data-logo>
+            <img src="assets/images/logo-192.png" alt="" width="36" height="36" data-logo>
             <span data-brand>Maleesha Rajasooriya</span>
         </a>
         <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
@@ -32,57 +32,59 @@
     </header>
 
     <main id="main">
+        <!-- The first name sits behind the portrait, the surname in front of it. -->
         <section class="hero" id="top">
-            <img class="hero-photo" src="assets/images/hero-portrait.webp" alt="Maleesha working on a laptop" width="1500" height="2247" fetchpriority="high">
-            <div class="hero-copy">
-                <h1 data-text="name">Maleesha Rajasooriya</h1>
-                <p class="hero-headline" data-text="headline">DevOps, software engineering and cyber security.</p>
-                <p class="hero-intro" data-text="intro">I build web and mobile systems, automate how they ship, and test who can get into them. IT undergraduate at the University of Kelaniya, Sri Lanka.</p>
-                <div class="actions">
-                    <a class="button solid" href="#projects">See projects</a>
-                    <a class="button" href="https://github.com/malasaathere">GitHub</a>
-                    <a class="button" href="https://www.linkedin.com/in/maleesha-rajasooriya">LinkedIn</a>
-                </div>
+            <h1 aria-label="Maleesha Rajasooriya">
+                <span class="first-name" aria-hidden="true">Maleesha</span>
+                <span class="surname" aria-hidden="true">Rajasooriya</span>
+            </h1>
+            <img class="portrait" src="assets/images/portrait-cutout.webp" alt="Maleesha seated, working on a laptop" width="1189" height="1600" fetchpriority="high">
+            <div class="hero-intro">
+                <p class="headline" data-text="headline">DevOps, software engineering and cyber security.</p>
+                <p data-text="intro">I build web and mobile systems, automate how they ship, and test who can get into them. IT undergraduate at the University of Kelaniya, Sri Lanka.</p>
+            </div>
+            <div class="hero-links">
+                <a class="button solid" href="#projects">See projects</a>
+                <a href="https://github.com/malasaathere">GitHub</a>
+                <a href="https://www.linkedin.com/in/maleesha-rajasooriya">LinkedIn</a>
             </div>
         </section>
 
-        <section class="focus light" id="focus" aria-label="Areas of focus">
-            <div class="wrap" id="disciplines"></div>
-        </section>
+        <section class="focus" id="focus" aria-label="Areas of focus"></section>
 
-        <section class="wrap projects" id="projects">
-            <h2>Projects</h2>
+        <section id="projects" aria-label="Projects">
             <div id="project-list"></div>
-            <div class="more">
-                <h3>Android apps</h3>
+            <div class="band more">
+                <h2>Android apps</h2>
                 <ul id="more-projects"></ul>
             </div>
         </section>
 
-        <section class="experience" id="experience">
-            <div class="wrap">
-                <h2>Experience and education</h2>
-                <ol id="timeline"></ol>
-            </div>
+        <img class="strip" src="assets/images/laptop-strip.webp" alt="" width="2000" height="800" loading="lazy">
+
+        <section class="band dark experience" id="experience">
+            <h2>Experience and education</h2>
+            <ol id="timeline"></ol>
         </section>
 
-        <section class="wrap creative" id="creative"></section>
+        <section class="band creative" id="creative"></section>
 
-        <section class="contact light" id="contact">
-            <div class="wrap">
-                <h2>Let's work together</h2>
-                <p data-text="contactNote"></p>
-                <a class="email" id="email" href="mailto:smrajasooriya@gmail.com">smrajasooriya@gmail.com</a>
-                <div class="actions">
-                    <button class="button solid" id="copy-email" type="button">Copy email</button>
-                    <span class="actions" id="socials"></span>
-                </div>
-                <p class="copy-status" id="copy-status" role="status"></p>
+        <section class="band contact" id="contact">
+            <h2>Let's work together</h2>
+            <p data-text="contactNote"></p>
+            <div class="email-ring">
+                <a id="email" href="mailto:smrajasooriya@gmail.com">smrajasooriya@gmail.com</a>
+                <svg class="pen" viewBox="0 0 600 120" preserveAspectRatio="none" aria-hidden="true"><path d="M590 48C560 14 420 4 290 6 140 8 14 26 10 62c-3 34 120 50 290 50 160 0 284-18 288-54 3-30-110-46-250-50"/></svg>
             </div>
+            <div class="contact-links">
+                <button class="button solid" id="copy-email" type="button">Copy email</button>
+                <span id="socials"></span>
+            </div>
+            <p class="copy-status" id="copy-status" role="status"></p>
         </section>
     </main>
 
-    <footer class="wrap site-footer">
+    <footer class="site-footer">
         <p>&copy; 2026 Maleesha Rajasooriya</p>
         <a href="#top">Back to top</a>
     </footer>

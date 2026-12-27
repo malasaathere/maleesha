@@ -1427,6 +1427,7 @@ section {
     justify-content: center;
 }
 
+.works-controls[hidden],
 .works-more[hidden] {
     display: none;
 }
@@ -1437,25 +1438,182 @@ section {
     letter-spacing: 0.04em;
 }
 
-.works-grid {
+/* Horizontal 3D carousel. app.js sets --x, --z and --turn on each card, in card widths. */
+.works-carousel {
+    --card: clamp(24rem, 32vw, 52rem);
+    outline: none;
+}
+
+.works-carousel:focus-visible .works-details {
+    outline: 1px solid var(--text-primary);
+    outline-offset: 1.6rem;
+}
+
+.works-stage {
+    position: relative;
+    width: 100vw;
+    height: calc(var(--card) * 0.8 + 8rem);
+    margin-left: calc(50% - 50vw);
+    overflow: hidden;
+    perspective: calc(var(--card) * 7);
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.works-slide {
+    position: absolute;
+    top: 4rem;
+    left: calc(50% - var(--card) / 2);
+    width: var(--card);
+    aspect-ratio: 5 / 4;
+    padding: 0;
+    border: 0;
+    border-radius: 1.6rem;
+    overflow: hidden;
+    background: #161618;
+    color: var(--text-primary);
+    box-shadow: 0 2rem 5rem rgba(0, 0, 0, 0.6);
+    cursor: pointer;
+    transform: translate3d(calc(var(--x) * var(--card)), 0, calc(var(--z) * var(--card))) rotateY(var(--turn));
+    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s, opacity 0.5s;
+}
+
+.works-slide.is-current {
+    cursor: grab;
+}
+
+.works-slide.is-near {
+    filter: blur(2px) brightness(0.75);
+}
+
+.works-slide.is-far {
+    filter: blur(4px) brightness(0.5);
+}
+
+.works-slide.is-hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.works-slide img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transform: scale(var(--image-scale, 1));
+    pointer-events: none;
+}
+
+.works-slide-title {
+    height: 100%;
+    padding: 2rem;
+    display: grid;
+    place-items: center;
+    font-size: 2.4rem;
+}
+
+.works-details {
+    margin-top: 2.4rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 3.2rem;
+}
+
+.works-number,
+.works-name {
+    font-family: 'Antonio', 'Arial Narrow', sans-serif;
+    line-height: 1;
+}
+
+.works-number {
+    padding-right: 3.2rem;
+    border-right: 1px solid var(--border-light);
+    font-size: 9.6rem;
+    font-weight: 300;
+    color: var(--text-secondary);
+}
+
+.works-name {
+    font-size: 4.4rem;
+    font-weight: 400;
+    line-height: 1.15;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+.works-tags {
+    margin-top: 1.4rem;
+    font-size: 1.2rem;
+    line-height: 1.9;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.works-controls {
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    gap: 1rem;
 }
 
-.works-grid .project-card {
-    flex: 0 1 max(24rem, calc((100% - 6rem) / 4));
+.works-arrow {
+    width: 4.8rem;
+    height: 4.8rem;
+    border: 1px solid var(--border-light);
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-primary);
+    font-size: 1.8rem;
+    cursor: pointer;
 }
 
-@media (max-width: 600px) {
-    .works-grid .project-card {
-        flex-basis: 100%;
+.works-arrow:hover,
+.works-arrow:focus-visible {
+    background: var(--text-primary);
+    color: var(--bg-dark);
+}
+
+@media (max-width: 992px) {
+    .works-details {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        gap: 2.4rem;
+    }
+
+    .works-number {
+        padding-right: 2.4rem;
+        font-size: 7.2rem;
+    }
+
+    .works-name {
+        font-size: 3.2rem;
+    }
+
+    .works-text {
+        grid-column: 1 / -1;
+        grid-row: 2;
     }
 }
 
-.works-grid .project-card-title,
-.works-grid .project-card-desc {
-    overflow-wrap: anywhere;
+@media (max-width: 600px) {
+    .works-carousel {
+        --card: 66vw;
+    }
+
+    .works-details {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 2rem;
+    }
+
+    .works-controls {
+        grid-column: 1 / -1;
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .works-slide {
+        transition: none;
+    }
 }
 
 .projects-grid .project-info {

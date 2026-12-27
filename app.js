@@ -294,10 +294,6 @@ function initApp() {
             ? `<div class="project-image-box"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="project-image" loading="lazy"
                     style="object-position:${p.imagePositionX ?? 50}% ${p.imagePositionY ?? 50}%;--image-scale:${p.imageZoom ?? 1}"></div>`
             : '';
-        const label = escapeHtml(p.linkLabel || (p.link ? 'View Project' : ''));
-        const link = p.link
-            ? `<a class="portfolio-link-btn font-syne" href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer">${label}<span aria-hidden="true">↗</span></a>`
-            : label ? `<span class="portfolio-link-btn is-disabled font-syne">${label}</span>` : '';
         return `
             <article class="project-card category-card">
                 ${image}
@@ -305,9 +301,98 @@ function initApp() {
                     <div class="project-meta">${(p.tags || []).map(t => `<span class="project-tag">${escapeHtml(t)}</span>`).join('')}</div>
                     <h3 class="project-card-title font-syne">${escapeHtml(p.title)}</h3>
                     <p class="project-card-desc">${escapeHtml(p.description)}</p>
-                    ${link}
+                    ${projectLink(p)}
                 </div>
             </article>`;
+    }
+
+    function projectLink(p) {
+        const label = escapeHtml(p.linkLabel || (p.link ? 'View Project' : ''));
+        if (p.link) return `<a class="portfolio-link-btn font-syne" href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer">${label}<span aria-hidden="true">↗</span></a>`;
+        return label ? `<span class="portfolio-link-btn is-disabled font-syne">${label}</span>` : '';
+    }
+
+    function initWorksCarousel(works) {
+        const carousel = document.getElementById("works-carousel");
+        const stage = document.getElementById("works-stage");
+        const field = name => document.getElementById(`works-${name}`);
+
+        // Two cards show on each side, so a short list is repeated to fill the ring.
+        let ring = works.map((_, index) => index);
+        while (works.length > 1 && ring.length < 6) ring = ring.concat(works.map((_, index) => index));
+
+        stage.innerHTML = ring.map(index => {
+            const p = works[index];
+            return `<div class="works-slide" aria-hidden="true">${p.image
+                ? `<img src="${escapeHtml(p.image)}" alt="" draggable="false"
+                    style="object-position:${p.imagePositionX ?? 50}% ${p.imagePositionY ?? 50}%;--image-scale:${p.imageZoom ?? 1}">`
+                : `<span class="works-slide-title font-syne">${escapeHtml(p.title)}</span>`}</div>`;
+        }).join('');
+        const slides = [...stage.children];
+        let position = 0;
+
+        // Signed distance from the centre card, the short way round the ring.
+        const distance = slot => {
+            const size = ring.length;
+            const steps = ((slot - position) % size + size) % size;
+            return steps > size / 2 ? steps - size : steps;
+        };
+
+        function update() {
+            const turn = 62, foldedWidth = Math.cos(turn * Math.PI / 180), depth = Math.sin(turn * Math.PI / 180);
+            slides.forEach((slide, slot) => {
+                const d = distance(slot), side = Math.sign(d), away = Math.abs(d);
+                // Side cards fold like panels: the inner edge sits back, the outer edge comes forward.
+                slide.style.setProperty('--x', side * (away && 0.52 + foldedWidth * (away - 0.5) * 1.04));
+                slide.style.setProperty('--z', away ? depth / 2 - 0.45 : 0);
+                slide.style.setProperty('--turn', `${-side * turn}deg`);
+                slide.style.zIndex = 10 - away;
+                slide.classList.toggle('is-current', away === 0);
+                slide.classList.toggle('is-near', away === 1);
+                slide.classList.toggle('is-far', away >= 2);
+                slide.classList.toggle('is-hidden', away > 2);
+            });
+
+            const index = ring[position], work = works[index];
+            field('number').textContent = String(index + 1).padStart(2, '0');
+            field('name').textContent = work.title;
+            field('tags').textContent = (work.tags || []).join(' / ');
+            field('description').textContent = work.description || '';
+            field('link').innerHTML = projectLink(work);
+        }
+
+        function move(steps) {
+            if (works.length < 2) return;
+            position = ((position + steps) % ring.length + ring.length) % ring.length;
+            update();
+        }
+
+        field('controls').hidden = works.length < 2;
+        field('controls').addEventListener('click', event => {
+            const button = event.target.closest('[data-step]');
+            if (button) move(Number(button.dataset.step));
+        });
+        carousel.addEventListener('keydown', event => {
+            const step = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+            if (!step) return;
+            event.preventDefault();
+            move(step);
+        });
+
+        // A sideways drag moves one work. A press without a drag brings that card to the centre.
+        let startX = null;
+        stage.addEventListener('pointerdown', event => { startX = event.clientX; });
+        window.addEventListener('pointercancel', () => { startX = null; });
+        window.addEventListener('pointerup', event => {
+            if (startX === null) return;
+            const dragged = event.clientX - startX;
+            startX = null;
+            if (Math.abs(dragged) > 40) return move(dragged < 0 ? 1 : -1);
+            const slot = slides.indexOf(event.target.closest?.('.works-slide'));
+            if (Math.abs(dragged) < 8 && slot >= 0) move(distance(slot));
+        });
+
+        update();
     }
 
     function renderProjects() {
@@ -317,8 +402,8 @@ function initApp() {
         const works = PORTFOLIO_DATA.works || [];
         const worksBlock = document.getElementById("works-block");
         if (worksBlock && works.length) {
-            document.getElementById("works-container").innerHTML = works.map(projectCard).join('');
             worksBlock.hidden = false;
+            initWorksCarousel(works);
         }
 
         const more = PORTFOLIO_DATA.worksMore;

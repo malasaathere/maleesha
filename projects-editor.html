@@ -41,6 +41,8 @@
         .section-head h2, .section-head p { margin: 0; }
         .section-head p { margin-top: 6px; color: #999; }
         .empty { padding: 32px; border: 1px dashed #3b3b3b; border-radius: 8px; color: #999; text-align: center; }
+        .check { display: flex; align-items: center; gap: 10px; text-transform: none; letter-spacing: 0; }
+        .check input { width: auto; }
         .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
         .card-actions button { padding: 8px 12px; font-size: 13px; }
         .card-actions button:disabled { opacity: .35; cursor: default; }
@@ -144,7 +146,7 @@
             if (!project.image) return '<div class="image-preview no-image">No image yet</div>';
             const src = newImages.get(project.image)?.url || project.image;
             return `<div class="image-preview" style="overflow:hidden"><img data-preview src="${escapeHtml(src)}" alt=""
-                style="width:100%;height:100%;object-fit:cover;object-position:${project.imagePositionX ?? 50}% ${project.imagePositionY ?? 50}%;transform:scale(${project.imageZoom ?? 1})"></div>`;
+                style="width:100%;height:100%;object-fit:${project.imageWhole ? 'contain' : 'cover'};object-position:${project.imagePositionX ?? 50}% ${project.imagePositionY ?? 50}%;transform:scale(${project.imageZoom ?? 1})"></div>`;
         }
 
         function fieldFor(project, key, label) {
@@ -180,6 +182,7 @@
                         ${range('y', 'Vertical', project.imagePositionY ?? 50, '%', 'min="0" max="100"')}
                         ${range('zoom', 'Zoom', project.imageZoom ?? 1, '×', 'min="1" max="1.8" step="0.05"')}
                     </div>
+                    ${list === 'works' ? `<label class="check"><input type="checkbox" data-whole ${project.imageWhole ? 'checked' : ''}> Show the whole image (best for posters)</label>` : ''}
                     ${fields[list].map(([key, label]) => fieldFor(project, key, label)).join('')}
                 </article>`;
         }
@@ -259,6 +262,11 @@
             }
             const { card, project } = locate(input);
             if (!project) return;
+            if ('whole' in input.dataset) {
+                project.imageWhole = input.checked;
+                render('works');
+                return markChanged();
+            }
             const control = input.dataset.imageControl, key = input.dataset.key;
             if (control) {
                 project[{ x: 'imagePositionX', y: 'imagePositionY', zoom: 'imageZoom' }[control]] = Number(input.value);

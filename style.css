@@ -1562,6 +1562,18 @@ section {
     pointer-events: none;
 }
 
+.works-slide.is-whole img {
+    position: absolute;
+    inset: 0;
+    object-fit: contain;
+}
+
+.works-slide.is-whole .works-backdrop {
+    object-fit: cover;
+    transform: scale(1.2);
+    filter: blur(2.4rem) brightness(0.55);
+}
+
 .works-stage.is-dragging .works-slide,
 .works-stage.is-dragging .works-slide::after,
 .works-stage.is-dragging .works-slide img {

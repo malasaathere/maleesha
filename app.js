@@ -323,8 +323,10 @@ function initApp() {
 
         stage.innerHTML = ring.map(index => {
             const p = works[index];
-            return `<div class="works-slide" aria-hidden="true">${p.image
-                ? `<img src="${escapeHtml(p.image)}" alt="" draggable="false"
+            // "imageWhole" shows a tall image uncropped, over a blurred copy of itself.
+            const backdrop = p.imageWhole ? `<img class="works-backdrop" src="${escapeHtml(p.image)}" alt="" draggable="false" loading="lazy">` : '';
+            return `<div class="works-slide${p.imageWhole ? ' is-whole' : ''}" aria-hidden="true">${p.image
+                ? `${backdrop}<img src="${escapeHtml(p.image)}" alt="" draggable="false" loading="lazy"
                     style="object-position:${p.imagePositionX ?? 50}% ${p.imagePositionY ?? 50}%;--image-scale:${p.imageZoom ?? 1}">`
                 : `<span class="works-slide-title font-syne">${escapeHtml(p.title)}</span>`}</div>`;
         }).join('');

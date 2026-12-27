@@ -16,7 +16,7 @@ Add a new work:
 2. Fill in the title, image, description, tags and link.
 3. Press **Download files to publish** and follow the steps on the page.
 
-New works are stored in `PORTFOLIO_DATA.works` and appear under the four categories. The "New works" area stays hidden while that list is empty.
+New works are stored in `PORTFOLIO_DATA.works` and appear under the four categories. The "New works" area stays hidden while that list is empty. The "See more" button under them opens `PORTFOLIO_DATA.worksMore.link`, which the editor can change too.
 
 Dev workflow:
 

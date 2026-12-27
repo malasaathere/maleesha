@@ -1421,6 +1421,16 @@ section {
     margin-top: 8rem;
 }
 
+.works-more {
+    margin-top: 5rem;
+    display: flex;
+    justify-content: center;
+}
+
+.works-more[hidden] {
+    display: none;
+}
+
 .works-title {
     margin-bottom: 4rem;
     font-size: 2.4rem;

@@ -218,7 +218,68 @@ const PORTFOLIO_DATA = {
             "description": "Completed my school education, including the G.C.E. Ordinary Level and Advanced Level examinations, while building my academic and creative foundation."
         }
     ],
-    "works": [],
+    "works": [
+        {
+            "id": "medimate-leaflet",
+            "title": "MediMate Leaflet",
+            "image": "assets/images/medimate-leaflet.webp",
+            "imagePositionX": 50,
+            "imagePositionY": 50,
+            "imageZoom": 1,
+            "description": "A two-sided product leaflet for MediMate, a smart medicine dispenser by Team Zentix, covering its features and how it works.",
+            "tags": [
+                "Graphic Design",
+                "Print"
+            ],
+            "link": "https://drive.google.com/file/d/1qALap55nTxZIQr5SRwuGpjBELAZxqJQA/view?usp=sharing",
+            "linkLabel": "View Leaflet"
+        },
+        {
+            "id": "hackx-after-movie",
+            "title": "hackX After Movie",
+            "image": "assets/images/hackx-after-movie.webp",
+            "imagePositionX": 50,
+            "imagePositionY": 45,
+            "imageZoom": 1,
+            "description": "The after movie for hackX, the inter-university startup challenge organised by IMSSA at the University of Kelaniya.",
+            "tags": [
+                "Video Editing",
+                "Event"
+            ],
+            "link": "https://drive.google.com/file/d/1-8Z9bJkIrzpdundIHaR9Ymv_yPQ9vu9U/view?usp=sharing",
+            "linkLabel": "Watch Video"
+        },
+        {
+            "id": "sisili-healthcare-video",
+            "title": "Sisili Healthcare Video",
+            "image": "assets/images/sisili-healthcare-video.webp",
+            "imagePositionX": 50,
+            "imagePositionY": 50,
+            "imageZoom": 1,
+            "description": "A promotional motion graphics video presenting Sisili Healthcare’s range of medical products.",
+            "tags": [
+                "Motion Graphics",
+                "After Effects"
+            ],
+            "link": "https://drive.google.com/file/d/1hhj0hSn-9tPHhWzjm0G66dZLMZvvoZKi/view?usp=sharing",
+            "linkLabel": "Watch Video"
+        },
+        {
+            "id": "yuganthara-event",
+            "title": "Yuganthara",
+            "image": "assets/images/yuganthara-event.webp",
+            "imagePositionX": 50,
+            "imagePositionY": 50,
+            "imageZoom": 1,
+            "description": "Live event photography from Yuganthara, capturing the performers, stage lighting and atmosphere of the night.",
+            "tags": [
+                "Photography",
+                "Live Event"
+            ],
+            "link": "https://drive.google.com/drive/folders/18S2d30-UFJEDpoOLqnM4zxRf1hksRh7Y",
+            "linkLabel": "View Photos"
+        }
+    ],
     "worksMore": {
         "link": "https://drive.google.com/drive/folders/1FqeEl0A_7ykGFZrnb0BhQtU31UPW54E_?usp=sharing",
         "label": "See More Works"

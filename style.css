@@ -1417,6 +1417,26 @@ section {
     gap: 2rem;
 }
 
+.works-block {
+    margin-top: 8rem;
+}
+
+.works-title {
+    margin-bottom: 4rem;
+    font-size: 2.4rem;
+    letter-spacing: 0.04em;
+}
+
+.works-grid {
+    grid-template-columns: repeat(auto-fit, minmax(28rem, 36rem));
+    justify-content: center;
+}
+
+.works-grid .project-card-title,
+.works-grid .project-card-desc {
+    overflow-wrap: anywhere;
+}
+
 .projects-grid .project-info {
     padding: 2.4rem 2rem;
 }

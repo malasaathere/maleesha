@@ -218,6 +218,7 @@ const PORTFOLIO_DATA = {
             "description": "Completed my school education, including the G.C.E. Ordinary Level and Advanced Level examinations, while building my academic and creative foundation."
         }
     ],
+    "works": [],
     "portfolioCategories": [
         {
             "id": "uiux",

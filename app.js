@@ -320,6 +320,14 @@ function initApp() {
             document.getElementById("works-container").innerHTML = works.map(projectCard).join('');
             worksBlock.hidden = false;
         }
+
+        const more = PORTFOLIO_DATA.worksMore;
+        const moreLink = document.getElementById("works-more-link");
+        if (moreLink && more?.link) {
+            moreLink.href = more.link;
+            moreLink.textContent = `${more.label || 'See More Works'} ↗`;
+            document.getElementById("works-more").hidden = false;
+        }
         gsap.fromTo(".project-card", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: "power2.out" });
     }
     renderProjects();

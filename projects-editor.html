@@ -69,7 +69,22 @@
         </div>
         <div class="grid" id="works-grid"></div>
         <p class="empty" id="works-empty">No new works yet. Press “Add new work” to create the first one.</p>
-        <div class="section-head"><h2>The four categories</h2></div>
+        <div class="section-head">
+            <div>
+                <h2>See more link</h2>
+                <p>A button under your works that opens the full collection, such as a Google Drive folder. Leave the link empty to hide it.</p>
+            </div>
+        </div>
+        <article id="more-editor">
+            <label>Google Drive link<input data-more="link" placeholder="https://drive.google.com/drive/folders/…"></label>
+            <label>Button label<input data-more="label"></label>
+        </article>
+        <div class="section-head">
+            <div>
+                <h2>The four categories</h2>
+                <p>Each category has its own Google Drive or Figma link.</p>
+            </div>
+        </div>
         <div class="grid" id="editor-grid"></div>
         <div class="save-all-wrap">
             <p class="status" id="status" role="status"></p>
@@ -112,6 +127,7 @@
             works: structuredClone(PORTFOLIO_DATA.works || []),
             categories: structuredClone(PORTFOLIO_DATA.portfolioCategories)
         };
+        const worksMore = { link: '', label: 'See More Works', ...PORTFOLIO_DATA.worksMore };
         const grids = { works: document.getElementById('works-grid'), categories: document.getElementById('editor-grid') };
         const status = document.getElementById('status');
         const newImages = new Map(); // publish path -> { blob, url }
@@ -187,7 +203,7 @@
 
         function locate(element) {
             const card = element.closest('article');
-            if (!card) return {};
+            if (!card?.dataset.list) return {};
             const list = card.dataset.list, index = Number(card.dataset.index);
             return { card, list, index, project: lists[list][index] };
         }
@@ -236,6 +252,10 @@
 
         document.addEventListener('input', event => {
             const input = event.target;
+            if (input.dataset.more) {
+                worksMore[input.dataset.more] = input.value;
+                return markChanged();
+            }
             const { card, project } = locate(input);
             if (!project) return;
             const control = input.dataset.imageControl, key = input.dataset.key;
@@ -279,18 +299,23 @@
             markChanged();
         });
 
+        // Returns the full web address, '' for an empty link, or null when it is not a web address.
+        function cleanLink(value) {
+            const link = (value || '').trim();
+            if (!link) return '';
+            const full = /^[a-z][a-z0-9+.-]*:/i.test(link) ? link : `https://${link}`;
+            return /^https?:\/\/[^\s/]+\.[^\s]+$/i.test(full) ? full : null;
+        }
+
         // Returns false, and says why, when something would look broken on the site.
         function checkBeforeSaving() {
             for (const list of ['works', 'categories']) {
                 for (const [index, project] of lists[list].entries()) {
                     let problem = '', key = 'title';
                     if (!project.title.trim()) problem = 'Give every work a title first.';
-                    const link = (project.link || '').trim();
-                    if (!problem && link) {
-                        const full = /^[a-z][a-z0-9+.-]*:/i.test(link) ? link : `https://${link}`;
-                        if (/^https?:\/\/[^\s/]+\.[^\s]+$/i.test(full)) project.link = full;
-                        else { problem = `The link for “${project.title}” is not a web address.`; key = 'link'; }
-                    } else if (!link) project.link = '';
+                    const link = cleanLink(project.link);
+                    if (link !== null) project.link = link;
+                    else if (!problem) { problem = `The link for “${project.title}” is not a web address.`; key = 'link'; }
                     if (problem) {
                         setStatus(problem);
                         grids[list].querySelector(`[data-index="${index}"] [data-key="${key}"]`).focus();
@@ -298,12 +323,20 @@
                     }
                 }
             }
+            const moreLink = cleanLink(worksMore.link);
+            if (moreLink === null) {
+                setStatus('The “See more” link is not a web address.');
+                document.querySelector('[data-more="link"]').focus();
+                return false;
+            }
+            worksMore.link = moreLink;
             return true;
         }
 
         function updatedSource() {
             const nextData = structuredClone(PORTFOLIO_DATA);
             nextData.works = lists.works.map(work => ({ ...work, linkLabel: work.link ? work.linkLabel || 'View Project' : '' }));
+            nextData.worksMore = worksMore;
             nextData.portfolioCategories = lists.categories;
             return `/**\n * CENTRALIZED PORTFOLIO DATA STORE (Source of Truth)\n * Edit this file to update portfolio content.\n */\n\nconst PORTFOLIO_DATA = ${JSON.stringify(nextData, null, 4)};\n`;
         }
@@ -349,6 +382,7 @@
 
         window.addEventListener('beforeunload', event => { if (unsaved) event.preventDefault(); });
 
+        document.querySelectorAll('[data-more]').forEach(input => { input.value = worksMore[input.dataset.more]; });
         render('works');
         render('categories');
     </script>

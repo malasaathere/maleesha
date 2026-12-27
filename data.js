@@ -219,6 +219,10 @@ const PORTFOLIO_DATA = {
         }
     ],
     "works": [],
+    "worksMore": {
+        "link": "",
+        "label": "See More Works"
+    },
     "portfolioCategories": [
         {
             "id": "uiux",

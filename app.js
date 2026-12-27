@@ -331,40 +331,58 @@ function initApp() {
         const slides = [...stage.children];
         let position = 0;
 
-        // Signed distance from the centre card, the short way round the ring.
-        const distance = slot => {
-            const size = ring.length;
-            const steps = ((slot - position) % size + size) % size;
-            return steps > size / 2 ? steps - size : steps;
+        // The labels on the left are each work's main field, with the current one lit.
+        const mainField = work => (work.tags || [])[0] || '';
+        const fields = [...new Set(works.map(mainField).filter(Boolean))].slice(0, 5);
+        field('fields').innerHTML = fields.map(name => `<li>${escapeHtml(name)}</li>`).join('');
+
+        const wrap = value => ((value % ring.length) + ring.length) % ring.length;
+        // Signed distance from the centre card, the short way round the ring. "drag" is a part step while dragging.
+        const distance = (slot, drag = 0) => {
+            const steps = wrap(slot - position - drag);
+            return steps > ring.length / 2 ? steps - ring.length : steps;
         };
 
-        function update() {
-            const turn = 62, foldedWidth = Math.cos(turn * Math.PI / 180), depth = Math.sin(turn * Math.PI / 180);
-            slides.forEach((slide, slot) => {
-                const d = distance(slot), side = Math.sign(d), away = Math.abs(d);
-                // Side cards fold like panels: the inner edge sits back, the outer edge comes forward.
-                slide.style.setProperty('--x', side * (away && 0.52 + foldedWidth * (away - 0.5) * 1.04));
-                slide.style.setProperty('--z', away ? depth / 2 - 0.45 : 0);
-                slide.style.setProperty('--turn', `${-side * turn}deg`);
-                slide.style.zIndex = 10 - away;
-                slide.classList.toggle('is-current', away === 0);
-                slide.classList.toggle('is-near', away === 1);
-                slide.classList.toggle('is-far', away >= 2);
-                slide.classList.toggle('is-hidden', away > 2);
-            });
+        const turn = 66, radians = turn * Math.PI / 180;
+        const foldedWidth = Math.cos(radians), foldedDepth = Math.sin(radians) / 2 - 0.45;
 
+        function placeSlides(drag = 0) {
+            slides.forEach((slide, slot) => {
+                const d = distance(slot, drag), side = Math.sign(d) || 1, away = Math.abs(d);
+                // From centre (0) to folded (1). Cards further out keep the same fold.
+                const fold = Math.min(away, 1);
+                // Side cards fold like panels: the inner edge sits back, the outer edge comes forward.
+                const x = fold * (0.565 + foldedWidth / 2) + Math.max(away - 1, 0) * foldedWidth * 1.01;
+                const style = { x: side * x, z: fold * foldedDepth, turn: `${-side * fold * turn}deg`, blur: Math.min(away, 2) * 2.2, shade: Math.min(away * 0.55, 1),
+                    'shade-from': side > 0 ? 'to right' : 'to left' };
+                for (const [name, value] of Object.entries(style)) slide.style.setProperty(`--${name}`, value);
+                slide.style.zIndex = 10 - Math.round(away * 2);
+                slide.classList.toggle('is-current', away < 0.5);
+                slide.classList.toggle('is-hidden', away > 2.5);
+            });
+        }
+
+        function showDetails() {
             const index = ring[position], work = works[index];
             field('number').textContent = String(index + 1).padStart(2, '0');
+            field('count').textContent = `${String(index + 1).padStart(2, '0')} / ${String(works.length).padStart(2, '0')}`;
             field('name').textContent = work.title;
             field('tags').textContent = (work.tags || []).join(' / ');
             field('description').textContent = work.description || '';
             field('link').innerHTML = projectLink(work);
+            [...field('fields').children].forEach((item, i) => item.classList.toggle('is-active', fields[i] === mainField(work)));
+            field('details').classList.remove('is-changing');
         }
 
+        let detailsTimer;
         function move(steps) {
-            if (works.length < 2) return;
-            position = ((position + steps) % ring.length + ring.length) % ring.length;
-            update();
+            if (works.length > 1 && steps) {
+                position = wrap(position + steps);
+                field('details').classList.add('is-changing');
+                clearTimeout(detailsTimer);
+                detailsTimer = setTimeout(showDetails, 220);
+            }
+            placeSlides();
         }
 
         field('controls').hidden = works.length < 2;
@@ -379,20 +397,36 @@ function initApp() {
             move(step);
         });
 
-        // A sideways drag moves one work. A press without a drag brings that card to the centre.
+        // The cards follow a sideways drag, then settle on the nearest work.
+        // A press without a drag brings that card to the centre.
         let startX = null;
-        stage.addEventListener('pointerdown', event => { startX = event.clientX; });
-        window.addEventListener('pointercancel', () => { startX = null; });
+        const dragSteps = event => {
+            const steps = (startX - event.clientX) / (slides[0].offsetWidth * 0.8);
+            return works.length > 1 ? Math.max(-1, Math.min(1, steps)) : 0;
+        };
+        const endDrag = () => { startX = null; stage.classList.remove('is-dragging'); };
+        stage.addEventListener('pointerdown', event => { if (event.button === 0) startX = event.clientX; });
+        window.addEventListener('pointermove', event => {
+            if (startX === null || (Math.abs(event.clientX - startX) < 8 && !stage.classList.contains('is-dragging'))) return;
+            stage.classList.add('is-dragging');
+            placeSlides(dragSteps(event));
+        });
+        window.addEventListener('pointercancel', () => {
+            if (startX === null) return;
+            endDrag();
+            placeSlides();
+        });
         window.addEventListener('pointerup', event => {
             if (startX === null) return;
-            const dragged = event.clientX - startX;
-            startX = null;
-            if (Math.abs(dragged) > 40) return move(dragged < 0 ? 1 : -1);
+            const steps = dragSteps(event), wasDragging = stage.classList.contains('is-dragging');
+            endDrag();
+            if (wasDragging) return move(Math.abs(steps) > 0.15 ? Math.sign(steps) : 0);
             const slot = slides.indexOf(event.target.closest?.('.works-slide'));
-            if (Math.abs(dragged) < 8 && slot >= 0) move(distance(slot));
+            if (slot >= 0) move(distance(slot));
         });
 
-        update();
+        placeSlides();
+        showDetails();
     }
 
     function renderProjects() {

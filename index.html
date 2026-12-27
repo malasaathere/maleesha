@@ -252,17 +252,21 @@
 
                 <!-- Individual works (Populated by app.js from "works" in data.js, hidden while empty) -->
                 <div class="works-block" id="works-block" hidden>
-                    <h3 class="works-title font-syne text-center">NEW WORKS</h3>
+                    <div class="works-top">
+                        <ul class="works-fields" id="works-fields" aria-hidden="true"></ul>
+                        <h3 class="works-title font-syne">NEW WORKS</h3>
+                        <p class="works-count" id="works-count"></p>
+                    </div>
                     <div class="works-carousel" id="works-carousel" role="group" aria-roledescription="carousel" aria-label="New works" tabindex="0">
                         <div class="works-stage" id="works-stage"></div>
                         <div class="works-details" id="works-details">
-                            <span class="works-number" id="works-number" aria-hidden="true"></span>
                             <div class="works-heading">
+                                <span class="works-number" id="works-number" aria-hidden="true"></span>
                                 <h4 class="works-name" id="works-name" aria-live="polite"></h4>
                                 <p class="works-tags" id="works-tags"></p>
                             </div>
                             <div class="works-text">
-                                <p class="project-card-desc" id="works-description"></p>
+                                <p class="works-description" id="works-description"></p>
                                 <div class="works-link" id="works-link"></div>
                             </div>
                             <div class="works-controls" id="works-controls">

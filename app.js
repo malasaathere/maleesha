@@ -287,22 +287,39 @@ function initApp() {
     const modalContent = document.getElementById("modal-content-body");
     const modalClose = document.querySelector(".modal-close");
 
+    const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+
+    function projectCard(p) {
+        const image = p.image
+            ? `<div class="project-image-box"><img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" class="project-image" loading="lazy"
+                    style="object-position:${p.imagePositionX ?? 50}% ${p.imagePositionY ?? 50}%;--image-scale:${p.imageZoom ?? 1}"></div>`
+            : '';
+        const label = escapeHtml(p.linkLabel || (p.link ? 'View Project' : ''));
+        const link = p.link
+            ? `<a class="portfolio-link-btn font-syne" href="${escapeHtml(p.link)}" target="_blank" rel="noopener noreferrer">${label}<span aria-hidden="true">↗</span></a>`
+            : label ? `<span class="portfolio-link-btn is-disabled font-syne">${label}</span>` : '';
+        return `
+            <article class="project-card category-card">
+                ${image}
+                <div class="project-info">
+                    <div class="project-meta">${(p.tags || []).map(t => `<span class="project-tag">${escapeHtml(t)}</span>`).join('')}</div>
+                    <h3 class="project-card-title font-syne">${escapeHtml(p.title)}</h3>
+                    <p class="project-card-desc">${escapeHtml(p.description)}</p>
+                    ${link}
+                </div>
+            </article>`;
+    }
+
     function renderProjects() {
         if (!projectsContainer) return;
-        const list = PORTFOLIO_DATA.portfolioCategories || [];
-        projectsContainer.innerHTML = list.map(p => `
-            <article class="project-card category-card">
-                <div class="project-image-box"><img src="${p.image}" alt="${p.title}" class="project-image" loading="lazy"
-                    style="object-position:${p.imagePositionX ?? 50}% ${p.imagePositionY ?? 50}%;--image-scale:${p.imageZoom ?? 1}"></div>
-                <div class="project-info">
-                    <div class="project-meta">${p.tags.map(t => `<span class="project-tag">${t}</span>`).join('')}</div>
-                    <h3 class="project-card-title font-syne">${p.title}</h3>
-                    <p class="project-card-desc">${p.description}</p>
-                    ${p.link
-                        ? `<a class="portfolio-link-btn font-syne" href="${p.link}" target="_blank" rel="noopener noreferrer">${p.linkLabel}<span aria-hidden="true">↗</span></a>`
-                        : `<span class="portfolio-link-btn is-disabled font-syne">${p.linkLabel}</span>`}
-                </div>
-            </article>`).join('');
+        projectsContainer.innerHTML = (PORTFOLIO_DATA.portfolioCategories || []).map(projectCard).join('');
+
+        const works = PORTFOLIO_DATA.works || [];
+        const worksBlock = document.getElementById("works-block");
+        if (worksBlock && works.length) {
+            document.getElementById("works-container").innerHTML = works.map(projectCard).join('');
+            worksBlock.hidden = false;
+        }
         gsap.fromTo(".project-card", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: "power2.out" });
     }
     renderProjects();

@@ -2,11 +2,25 @@
 
 This project stores editable site data in a single source-of-truth: `data.js`.
 
-Quick edits you can make:
+What to edit in `data.js`:
 
-- Change the site logo path: edit `PORTFOLIO_DATA.assets.logo` in `data.js`.
-- Change the site brand text and page title: edit `PORTFOLIO_DATA.site.brand` and `PORTFOLIO_DATA.site.title` in `data.js`.
-- Update the site owner details (name, email, socials, projects, skills): edit the `PORTFOLIO_DATA.personal`, `skills`, `projects`, `timeline`, and `tools` arrays in `data.js`.
+- `personal`: name, headline, introduction, email and profile links.
+- `disciplines`: the DevOps, software engineering and cyber security areas. `drawing` picks the pen drawing: `loop`, `code` or `lock`.
+- `projects`: project summaries, your role, the stack and the steps in each flow diagram. `moreProjects` holds the smaller apps.
+- `statement`: the two lines either side of the second portrait, and the note beside them.
+- `timeline`: experience and education.
+- `creative` and `portfolioCategories`: the design, video and photography links. `projects-editor.html` edits `portfolioCategories` in the browser.
+- `site` and `assets.logo`: page title, brand text and logo.
+
+The hero text and the large name are also written in `index.html`, so search engines and link previews can read it. Change it in both places.
+
+Add a new work:
+
+1. Open `projects-editor.html` (on the live site or locally) and press **Add new work**.
+2. Fill in the title, image, description, tags and link.
+3. Press **Download files to publish** and follow the steps on the page.
+
+New works are stored in `PORTFOLIO_DATA.works` and appear in a scrolling row under "I also design". `PORTFOLIO_DATA.worksMore` sets the link to the full collection.
 
 When you change these values, they are applied automatically on page load by `app.js`.
 

@@ -107,7 +107,19 @@
         <ul>
             ${data.portfolioCategories.filter(c => c.link).map(c => `<li><a href="${esc(c.link)}">${esc(c.title)}</a></li>`).join('')}
             <li><a href="${esc(data.creative.instagram)}">Instagram</a></li>
-        </ul>`;
+            ${data.worksMore?.link ? `<li><a href="${esc(data.worksMore.link)}">${esc(data.worksMore.label)}</a></li>` : ''}
+        </ul>
+        ${data.works?.length ? `
+        <div class="works" role="region" aria-label="Design, video and photography works" tabindex="0">
+            <ul>${data.works.map(w => `
+                <li>
+                    <img src="${esc(w.image)}" alt="${esc(w.description)}" loading="lazy">
+                    <h3>${esc(w.title)}</h3>
+                    <p>${w.tags.map(esc).join(', ')}</p>
+                    ${w.link ? `<a href="${esc(w.link)}">${esc(w.linkLabel || 'View')}<span class="sr-only">: ${esc(w.title)}</span></a>` : ''}
+                </li>`).join('')}
+            </ul>
+        </div>` : ''}`;
 
     // External links open in a new tab
     document.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener noreferrer'; });

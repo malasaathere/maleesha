@@ -14,7 +14,23 @@ What to edit in `data.js`:
 
 The hero text and the large name are also written in `index.html`, so search engines and link previews can read it. Change it in both places.
 
+Add a new work:
+
+1. Open `projects-editor.html` (on the live site or locally) and press **Add new work**.
+2. Fill in the title, image, description, tags and link.
+3. Press **Download files to publish** and follow the steps on the page.
+
+New works are stored in `PORTFOLIO_DATA.works` and appear in a scrolling row under "I also design". `PORTFOLIO_DATA.worksMore` sets the link to the full collection.
+
 When you change these values, they are applied automatically on page load by `app.js`.
+
+Add a new work:
+
+1. Open `projects-editor.html` (on the live site or locally) and press **Add new work**.
+2. Fill in the title, image, description, tags and link.
+3. Press **Download files to publish** and follow the steps on the page.
+
+New works are stored in `PORTFOLIO_DATA.works` and appear under the four categories. The "New works" area stays hidden while that list is empty. The "See more" button under them opens `PORTFOLIO_DATA.worksMore.link`, which the editor can change too.
 
 Dev workflow:
 

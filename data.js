@@ -15,7 +15,7 @@ const PORTFOLIO_DATA = {
         "name": "Maleesha Rajasooriya",
         "headline": "DevOps, software engineering and cyber security.",
         "intro": "I build web and mobile systems, automate how they ship, and test who can get into them. IT undergraduate at the University of Kelaniya, Sri Lanka.",
-        "email": "smrajasooriya@gmail.com",
+        "email": "maleesharajasooriya@gmail.com",
         "contactNote": "I'm open to IT industry roles and project work in DevOps, software engineering and cyber security.",
         "socials": [
             {
